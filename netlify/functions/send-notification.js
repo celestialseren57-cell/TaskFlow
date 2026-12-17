@@ -1,5 +1,5 @@
-const { reply, clients } = require('./_shared');
-const { sendEmail, getUserEmail, sendAdminAlert } = require('./_email');
+const { reply, clients } = require('../lib/_shared.cjs');
+const { sendEmail, getUserEmail, sendAdminAlert } = require('../lib/_email.cjs');
 const templates = {
   registration: { subject: 'Welcome to TaskFlow', title: 'Welcome to TaskFlow', message: 'Your registration has been received. Please verify your email using the confirmation link sent by the authentication system before signing in.' },
   login: { subject: 'New sign-in to your TaskFlow account', title: 'A sign-in was successful', message: 'Your TaskFlow account was just used to sign in. If this was not you, reset your password and contact support.' },
@@ -9,7 +9,7 @@ const templates = {
   task_submitted: { subject: 'Your task submission is in review', title: 'Task submitted successfully', message: 'Your task submission has been received. Any reward is credited only after an administrator approves the work.' }
 };
 exports.handler = async event => {
-  if (event.httpMethod === 'OPTIONS') return { statusCode: 204, headers: require('./_shared').headers, body: '' };
+  if (event.httpMethod === 'OPTIONS') return { statusCode: 204, headers: require('../lib/_shared.cjs').headers, body: '' };
   if (event.httpMethod !== 'POST') return reply(405, { error: 'Method not allowed' });
   try {
     const auth = event.headers.authorization || event.headers.Authorization || '';

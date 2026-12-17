@@ -1,8 +1,8 @@
-const {reply,requireAdmin}=require('./_shared');
-const {sendEmail,getUserEmail,sendAdminAlert}=require('./_email');
+const {reply,requireAdmin}=require('../lib/_shared.cjs');
+const {sendEmail,getUserEmail,sendAdminAlert}=require('../lib/_email.cjs');
 const money = n => `KES ${Number(n || 0).toLocaleString('en-KE')}`;
 exports.handler=async event=>{
- if(event.httpMethod==='OPTIONS')return {statusCode:204,headers:require('./_shared').headers,body:''};
+ if(event.httpMethod==='OPTIONS')return {statusCode:204,headers:require('../lib/_shared.cjs').headers,body:''};
  if(event.httpMethod!=='POST')return reply(405,{error:'Method not allowed'});
  try{
   const {admin,user}=await requireAdmin(event);const {kind,id,decision}=JSON.parse(event.body||'{}');
@@ -28,7 +28,7 @@ exports.handler=async event=>{
    const titleByKind = {
     payment: approved ? 'Membership activated' : 'Payment not approved',
     submission: approved ? 'Task approved' : 'Task not approved',
-    withdrawal: approved ? 'Withdrawal approved — payout still pending' : 'Withdrawal request declined'
+    withdrawal: approved ? 'Withdrawal approved â€” payout still pending' : 'Withdrawal request declined'
    };
    const messageByKind = {
     payment: approved ? 'Your M-Pesa payment was verified and your TaskFlow membership is now active. You can sign in and access available tasks.' : 'Your membership payment could not be approved. Please check your M-Pesa transaction details and contact support before submitting again.',

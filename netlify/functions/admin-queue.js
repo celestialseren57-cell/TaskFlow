@@ -1,6 +1,6 @@
-const {reply,requireAdmin}=require('./_shared');
+const {reply,requireAdmin}=require('../lib/_shared.cjs');
 exports.handler=async event=>{
- if(event.httpMethod==='OPTIONS')return {statusCode:204,headers:require('./_shared').headers,body:''};
+ if(event.httpMethod==='OPTIONS')return {statusCode:204,headers:require('../lib/_shared.cjs').headers,body:''};
  if(event.httpMethod!=='GET')return reply(405,{error:'Method not allowed'});
  try{
   const {admin}=await requireAdmin(event);

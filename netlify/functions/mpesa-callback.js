@@ -1,4 +1,4 @@
-const { reply, clients, headers } = require('./_shared');
+const { reply, clients, headers } = require('../lib/_shared.cjs');
 exports.handler = async event => {
   if (event.httpMethod === 'OPTIONS') return { statusCode: 204, headers, body: '' };
   if (event.httpMethod !== 'POST') return reply(405, { error: 'Method not allowed.' });

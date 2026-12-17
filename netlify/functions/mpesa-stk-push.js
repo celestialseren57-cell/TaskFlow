@@ -1,4 +1,4 @@
-const { reply, clients, headers } = require('./_shared');
+const { reply, clients, headers } = require('../lib/_shared.cjs');
 const crypto = require('crypto');
 const AMOUNT = 200;
 
